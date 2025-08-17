@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<title>User Management</title>
+		<style>
+			
+		</style>
+	</head>	
+	<body>
+		<a href="">About</a>
+		<h1>User List</h1>
+		<a th:href="@{addUserForm}">Add New User</a>
+		<table border="4">
+			<tr>
+				<th>ID</th>
+				<th>Name</th>
+				<th>Email</t>
+				<th>Gender</th>
+				<th>Age</th>
+				<th>Actions</th>
+			</tr>
+			
+			<tr th:each="u:${users}">
+				<td th:text="${u.id}"></td>
+				<td th:text="${u.name}"></td>
+				<td th:text="${u.email}"></td>
+				<td th:text="${u.gender}"></td>
+				<td th:text="${u.age}"></td>
+				<td>
+					<a th:href="@{'/showFormForUpdate/'+${u.id}}">Edit</a>|
+					<a th:href="@{'/deleteUser/' + ${u.id}}">Delete</a>
+								 
+				</td>				
+			</tr>
+			
+			
+		</table>
+	</body>
+	
+</html>
